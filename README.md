@@ -18,6 +18,37 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Logging
+
+Project includes a shared logger utility at `lib/logger.ts`.
+
+- Levels: `debug`, `info`, `warn`, `error`, `silent`
+- Default behavior:
+	- `development` -> `debug`
+	- `test` -> `error`
+	- `production` -> `info`
+- Client-side `error` logs avoid Next.js error overlay by writing to DevTools without `console.error`
+- Client-side `error` logs are forwarded to `app/api/logs/route.ts`, where the server records them
+
+Set log level with environment variables:
+
+```bash
+# client + server
+NEXT_PUBLIC_LOG_LEVEL=warn
+
+# server only
+LOG_LEVEL=error
+```
+
+Example usage:
+
+```ts
+import { logger } from "@/lib/logger";
+
+logger.info("Checkout started", { cartId: "abc123" });
+logger.error("Checkout failed", { errorCode: "PAYMENT_TIMEOUT" });
+```
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
